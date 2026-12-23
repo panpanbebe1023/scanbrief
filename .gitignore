@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+.env*
+*.csv
+*.fpr
+*.sarif
+*.sarif.json
+reports/
+gl-*-report.json
+coverage/
