@@ -1,0 +1,270 @@
+{
+  "project": "northstar / storefront",
+  "date": "2026-12-18",
+  "findings": [
+    {
+      "id": "SB-1041",
+      "title": "Missing authorization check",
+      "severity": "Critical",
+      "category": "Access control",
+      "file": "src/api/orders.ts",
+      "line": 84,
+      "description": "The order lookup has no recorded ownership check.",
+      "recommendation": "Confirm the requester owns the order and add a test for a second account.",
+      "status": "Open"
+    },
+    {
+      "id": "SB-1042",
+      "title": "Hardcoded service credential",
+      "severity": "Critical",
+      "category": "Data exposure",
+      "file": "src/config/service.ts",
+      "line": 19,
+      "description": "A service credential was flagged in configuration.",
+      "recommendation": "Check whether the credential is active with the service owner and follow the rotation process.",
+      "status": "In review"
+    },
+    {
+      "id": "SB-1043",
+      "title": "Unvalidated redirect target",
+      "severity": "High",
+      "category": "Input validation",
+      "file": "src/auth/redirect.ts",
+      "line": 42,
+      "description": "A redirect target comes from a request parameter.",
+      "recommendation": "Limit redirects to approved internal destinations and test unexpected inputs.",
+      "status": "Open"
+    },
+    {
+      "id": "SB-1044",
+      "title": "Missing role validation",
+      "severity": "High",
+      "category": "Access control",
+      "file": "src/api/admin.ts",
+      "line": 67,
+      "description": "A privileged action is missing a role check.",
+      "recommendation": "Verify the central permission rules and add a role-based test.",
+      "status": "Open"
+    },
+    {
+      "id": "SB-1045",
+      "title": "Sensitive data in logs",
+      "severity": "High",
+      "category": "Data exposure",
+      "file": "src/lib/logger.ts",
+      "line": 115,
+      "description": "Order records may appear in a log message.",
+      "recommendation": "Limit logged fields to those needed for support.",
+      "status": "In review"
+    },
+    {
+      "id": "SB-1046",
+      "title": "Unchecked upload type",
+      "severity": "High",
+      "category": "Input validation",
+      "file": "src/media/upload.ts",
+      "line": 59,
+      "description": "The upload route accepts files without a type check.",
+      "recommendation": "Validate file contents against supported formats.",
+      "status": "Open"
+    },
+    {
+      "id": "SB-1047",
+      "title": "Debug mode enabled",
+      "severity": "High",
+      "category": "Configuration",
+      "file": "src/config/runtime.ts",
+      "line": 13,
+      "description": "A release setting allows debug output.",
+      "recommendation": "Verify production settings with the release owner.",
+      "status": "Resolved"
+    },
+    {
+      "id": "SB-1048",
+      "title": "Session persists after logout",
+      "severity": "High",
+      "category": "Session handling",
+      "file": "src/auth/logout.ts",
+      "line": 51,
+      "description": "The logout path clears a cookie without recording session revocation.",
+      "recommendation": "Test that logout ends the session on the server.",
+      "status": "Open"
+    },
+    {
+      "id": "SB-1049",
+      "title": "Inconsistent route guard",
+      "severity": "Medium",
+      "category": "Access control",
+      "file": "src/api/cart.ts",
+      "line": 35,
+      "description": "Two cart routes have different permission checks.",
+      "recommendation": "Review the route rules side by side.",
+      "status": "In review"
+    },
+    {
+      "id": "SB-1050",
+      "title": "Verbose error response",
+      "severity": "Medium",
+      "category": "Data exposure",
+      "file": "src/api/errors.ts",
+      "line": 28,
+      "description": "Error details may include internal paths.",
+      "recommendation": "Review the public error format.",
+      "status": "Open"
+    },
+    {
+      "id": "SB-1051",
+      "title": "Missing quantity limits",
+      "severity": "Medium",
+      "category": "Input validation",
+      "file": "src/cart/quantity.ts",
+      "line": 33,
+      "description": "Cart updates do not enforce quantity limits.",
+      "recommendation": "Test the minimum and maximum allowed quantities.",
+      "status": "Resolved"
+    },
+    {
+      "id": "SB-1052",
+      "title": "Unbounded search term",
+      "severity": "Medium",
+      "category": "Input validation",
+      "file": "src/catalog/search.ts",
+      "line": 18,
+      "description": "No limit is set for the search text.",
+      "recommendation": "Add a documented length limit.",
+      "status": "Open"
+    },
+    {
+      "id": "SB-1053",
+      "title": "Unscoped export query",
+      "severity": "Medium",
+      "category": "Access control",
+      "file": "src/api/export.ts",
+      "line": 207,
+      "description": "The export path needs a review of account boundaries.",
+      "recommendation": "Check that each export is limited to its own account.",
+      "status": "Open"
+    },
+    {
+      "id": "SB-1054",
+      "title": "Missing response header",
+      "severity": "Medium",
+      "category": "Configuration",
+      "file": "src/config/headers.ts",
+      "line": 39,
+      "description": "A page omits a header required by the sample policy.",
+      "recommendation": "Compare the response with the project policy.",
+      "status": "In review"
+    },
+    {
+      "id": "SB-1055",
+      "title": "Extended session duration",
+      "severity": "Medium",
+      "category": "Session handling",
+      "file": "src/auth/session.ts",
+      "line": 49,
+      "description": "Session duration exceeds the sample policy.",
+      "recommendation": "Review timeout settings with the product owner.",
+      "status": "Open"
+    },
+    {
+      "id": "SB-1056",
+      "title": "Private response cached",
+      "severity": "Medium",
+      "category": "Data exposure",
+      "file": "src/api/profile.ts",
+      "line": 17,
+      "description": "The profile response may be cached by shared clients.",
+      "recommendation": "Review cache controls for private responses.",
+      "status": "Resolved"
+    },
+    {
+      "id": "SB-1057",
+      "title": "Missing team membership check",
+      "severity": "Medium",
+      "category": "Access control",
+      "file": "src/api/team.ts",
+      "line": 131,
+      "description": "A team settings page lacks a membership check.",
+      "recommendation": "Add tests for current and former members.",
+      "status": "Open"
+    },
+    {
+      "id": "SB-1058",
+      "title": "Unchecked address fields",
+      "severity": "Medium",
+      "category": "Input validation",
+      "file": "src/checkout/address.ts",
+      "line": 92,
+      "description": "Address fields lack length checks.",
+      "recommendation": "Define limits for each supported region.",
+      "status": "Open"
+    },
+    {
+      "id": "SB-1059",
+      "title": "Legacy permission mapping",
+      "severity": "Low",
+      "category": "Access control",
+      "file": "src/auth/roles.ts",
+      "line": 23,
+      "description": "Legacy roles still appear in the permissions table.",
+      "recommendation": "Verify whether these roles are still in use.",
+      "status": "Resolved"
+    },
+    {
+      "id": "SB-1060",
+      "title": "Development setting in release",
+      "severity": "Low",
+      "category": "Configuration",
+      "file": "src/config/build.ts",
+      "line": 32,
+      "description": "A development flag appears in the build template.",
+      "recommendation": "Check the generated release configuration.",
+      "status": "Open"
+    },
+    {
+      "id": "SB-1061",
+      "title": "Unused permission scope",
+      "severity": "Low",
+      "category": "Access control",
+      "file": "src/auth/scope.ts",
+      "line": 17,
+      "description": "One permission appears unused.",
+      "recommendation": "Confirm use with the owning team before removing it.",
+      "status": "In review"
+    },
+    {
+      "id": "SB-1062",
+      "title": "Internal version in response",
+      "severity": "Low",
+      "category": "Data exposure",
+      "file": "src/api/info.ts",
+      "line": 8,
+      "description": "An internal build label appears in a public response.",
+      "recommendation": "Review the public metadata fields.",
+      "status": "Open"
+    },
+    {
+      "id": "SB-1063",
+      "title": "Missing field normalization",
+      "severity": "Low",
+      "category": "Input validation",
+      "file": "src/forms/contact.ts",
+      "line": 71,
+      "description": "A contact field uses inconsistent whitespace rules.",
+      "recommendation": "Add tests for surrounding whitespace.",
+      "status": "Resolved"
+    },
+    {
+      "id": "SB-1064",
+      "title": "Outdated policy template",
+      "severity": "Low",
+      "category": "Configuration",
+      "file": "src/config/policy.ts",
+      "line": 24,
+      "description": "The sample policy template is an older revision.",
+      "recommendation": "Compare with the current project template.",
+      "status": "Open"
+    }
+  ]
+}

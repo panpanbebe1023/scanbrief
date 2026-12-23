@@ -1,0 +1,19 @@
+{
+  "scan": {
+    "type": "sast",
+    "scanner": {"name": "Fictional analyzer"},
+    "end_time": "2026-12-18T09:30:00Z"
+  },
+  "vulnerabilities": [
+    {
+      "id": "demo-001",
+      "category": "sast",
+      "name": "Verbose error response",
+      "severity": "Medium",
+      "description": "The example response includes a private file path.",
+      "solution": "Review the public error format.",
+      "location": {"file": "src/errors.ts", "start_line": 28},
+      "identifiers": [{"type": "cwe", "name": "CWE-209", "value": "209"}]
+    }
+  ]
+}
